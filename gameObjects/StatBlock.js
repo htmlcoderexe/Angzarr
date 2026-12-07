@@ -3,8 +3,24 @@ const STAT_EQUIP = 1;
 const STAT_EFFECT = 2;
 
 const STAT_LAST = STAT_EFFECT+1;
+
+
 class StatEntry
 {
+static stat_data = {
+    HPRegen: {
+        title: "HP regeneration",
+        unit: "/s"
+    },
+    ROF: {
+        title: "Fire rate",
+        unit: "/s"
+    },
+    HP: {
+        title: "Maximum HP",
+        unit: ""
+    }
+};
     stat="";
     multiplier=1;
     flat=0;

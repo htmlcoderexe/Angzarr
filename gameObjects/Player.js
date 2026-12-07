@@ -34,6 +34,7 @@ class Player extends Actor
         this.hitbox = new Rectangle(-10,-10,20,20);
         this.originalHitbox = new Rectangle(-10,-10,20,20);
         this.inventory= new Inventory(32);
+        this.inventory.add(InventoryItem.fromTemplate(ItemData.items['starter_ship1_main']));
     }
     update(dT)
     {

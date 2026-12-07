@@ -26,7 +26,8 @@ class InventoryItem
     socketItems = [];
     maxStack = 1;
     count = 1;
-
+    display_stats_main = [];
+    display_stats_addon = [];
     canStackWith(other)
     {
         return this.type==other.type;
@@ -65,10 +66,64 @@ class InventoryItem
         result.slot = tpl.slot??0;
         result.socketCount = tpl.sockets??0;
         result.maxStack = tpl.stack??1;
-
+        tpl.main_stats?.forEach((stat)=>{
+            result.stats.push(new StatEntry(stat[0], stat[1], stat[2]));
+            result.display_stats_main.push(new StatEntry(stat[0], stat[1], stat[2]));
+        });
+        tpl.addon_stats?.forEach((stat)=>{
+            result.stats.push(new StatEntry(stat[0], stat[1], stat[2]));
+            result.display_stats_addon.push(new StatEntry(stat[0], stat[1], stat[2]));
+        });
         // computed properties
         result.nameFill = InventoryItem.ColourGrades[result.grade];
 
         return result;
+    }
+
+    get tooltip() {
+        let tipText = "";
+        let needsPause = false;
+        this.display_stats_main.forEach((stat)=>{
+            let info = StatEntry.stat_data[stat.stat];
+            let statname = info.title;
+            let numtext = "";
+            if(stat.multiplier == 1)
+            {
+                numtext = stat.flat + info.unit; 
+            }
+            else
+            {
+                numtext = Math.round(100*(stat.multiplier-1)) + "%";
+            }
+            tipText+=statname + ": "+numtext+"\n";
+            needsPause = true;
+        });
+        if(needsPause)
+        {
+            tipText+="\n";
+            needsPause = false;
+        }
+        this.display_stats_addon?.forEach((stat)=>{
+            let info = StatEntry.stat_data[stat.stat];
+            let statname = info.title;
+            let numtext = "";
+            if(stat.multiplier == 1)
+            {
+                numtext = stat.flat + info.unit; 
+            }
+            else
+            {
+                numtext = Math.round(100*(stat.multiplier-1)) + "%";
+            }
+            tipText+=statname + ": +"+numtext+"\n";
+            needsPause = true;
+        });
+        if(needsPause)
+        {
+            tipText+="\n";
+            needsPause = false;
+        }
+        tipText+=this.description;
+        return tipText;
     }
 }

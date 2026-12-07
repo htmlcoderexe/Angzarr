@@ -416,7 +416,7 @@ inventory_test: {
                 let item = $id('inv_view').selectedItem;
                 if(item)
                 {
-                    $id('item_desc').text = item.description;
+                    $id('item_desc').text = item.tooltip;
                     $id('item_icon').item = item;
                     $id('item_name').text = item.name;
                     $id('item_name').fill = item.nameFill;
