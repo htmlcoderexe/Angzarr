@@ -3,6 +3,7 @@ class ItemData
 static items = {
     starter_ship1_main: {
         type: "main_weapon",
+        slot: EQUIP_MAIN_WEAPON,
         sprite: "item_crystal1",
         name: "Basic autocannon",
         description: "Standard-issue main ship gun.",

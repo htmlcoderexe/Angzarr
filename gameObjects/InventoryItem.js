@@ -1,7 +1,7 @@
-const EQUIP_NONE = 0;
+const EQUIP_NONE = -1;
+const EQUIP_MAIN_WEAPON = 0;
 const EQUIP_HULL = 1;
-const EQUIP_MAIN_WEAPON = 2;
-const EQUIP_MODULE = 3;
+const EQUIP_MODULE = 2;
 class InventoryItem
 {
     static ColourGrades = [

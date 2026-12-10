@@ -18,6 +18,14 @@ class Actor extends GameObject
      */
     abilities = [];
     /**
+    Contains any equipment carried.
+     */
+    equipment = [[],[],[]];
+    /**
+    Defines available slots of each type (hull, main weapon, modules)
+     */
+    slotConfig = [1,1,1];
+    /**
      * Creates a new entity, given visual data and type, defaulting to "actor"
      * @param {Array} shape - the visual data, see other classes or VectorSprite class for information on how it should be structured.
      * @param {string} type - object type, defaults to "actor" 
@@ -27,7 +35,13 @@ class Actor extends GameObject
         super(type);
         // creates the VectorSprite to be rendered
         this.sprite=shape;
-        
+    }
+    initEquipment()
+    {
+        this.slotConfig.forEach((capacity,slot)=>{
+            this.equipment[slot] = new Array(capacity);
+            console.log(slot, capacity);
+        });
     }
     refresh()
     {
@@ -95,5 +109,44 @@ class Actor extends GameObject
         let boost = new StatEntry(stat,flat,multiplier,STAT_EFFECT);
         let effect = new Effect([boost],ttl);
         this.applyEffect(effect);
+    }
+
+    tryEquip(item)
+    {
+        if(item.slot === EQUIP_NONE)
+        {
+            return false;
+        }
+        let eslot = this.equipment[item.slot];
+        if(eslot?.length < 1)
+        {
+            return false;
+        }
+        // #TODO: check if item can be added
+        let slotnum = 0;
+        for(slotnum = 0; slotnum < eslot.length; slotnum++)
+        {
+            if(!eslot[slotnum])
+            {
+                break;
+            }
+        }
+        let outItem = eslot[slotnum];
+        this.onDequipItem(outItem);
+        eslot[slotnum] = item;
+        this.onEquipItem(item);
+        return outItem;
+    }
+    onEquipItem(item)
+    {
+        item?.stats?.forEach((stat)=>{
+            this.stats.add(stat);
+        });
+    }
+    onDequipItem(item)
+    {
+        item?.stats?.forEach((stat)=>{
+            this.stats.remove(stat);
+        });
     }
 }

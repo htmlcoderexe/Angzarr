@@ -240,7 +240,8 @@ arcade_shop:
                 {
                     case "rof":
                     {
-                        player.bullets_per_sec+=1;
+                        const rofup=new StatEntry("ROF",1,1,STAT_EQUIP);
+                        player.stats.add(rof);
                         break;
                     }
                     case "cap":
