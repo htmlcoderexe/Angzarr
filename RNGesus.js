@@ -71,7 +71,7 @@ class RNGesus
             return 0;
         }
         let result = 0;
-        console.log("Rolling <"+roll_spec+">, "+count+" "+sides+"-sided dice"+(offset==0?"": " offset by "+offset)+".")
+        // console.log("Rolling <"+roll_spec+">, "+count+" "+sides+"-sided dice"+(offset==0?"": " offset by "+offset)+".")
         for(let i=0;i<count;i++)
         {
             result+=this.die(sides);

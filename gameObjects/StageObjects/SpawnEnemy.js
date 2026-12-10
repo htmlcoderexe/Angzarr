@@ -7,7 +7,7 @@ class SpawnEnemy extends StageObject
     constructor(obj)
     {
         super(obj);
-        console.warn(obj);
+        // console.warn(obj);
         this.spawn  = Hostile.fromTemplate(HostileData.hostiles[obj.enemy_type]);
         this.spawn.x=this.x;
         this.spawn.y=this.y;

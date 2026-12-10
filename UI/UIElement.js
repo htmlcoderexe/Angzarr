@@ -176,7 +176,7 @@ class UIElement
             this.eventHandlers[event]= [];
         }
         this.eventHandlers[event].push(handler);
-        console.log("Event listener for <"+event+"> installed");
+        // console.log("Event listener for <"+event+"> installed");
     }
     /**
      * Adds a parameter filter for a specific event.
@@ -194,7 +194,7 @@ class UIElement
             this.eventFilters[event]= [];
         }
         this.eventFilters[event].push(handler);
-        console.log("Event filter for <"+event+"> installed");
+        // console.log("Event filter for <"+event+"> installed");
     }
     /**
      * Calls any event handlers installed, 
@@ -206,7 +206,7 @@ class UIElement
      */
     raiseEvent(name, ...params)
     {
-        console.log("Event <"+name+"> triggered with params", params);
+        // console.log("Event <"+name+"> triggered with params", params);
         let handled = false;
         // if not yet handled, pass event to children
         if(this.children.length>0)
@@ -217,7 +217,7 @@ class UIElement
                 this.eventFilters[name].forEach((handler)=>{
                     params = handler(...params);
                 });
-                console.log(this.eventFilters[name].length+" event filters processed.");
+                // console.log(this.eventFilters[name].length+" event filters processed.");
             }
             // not all events have x,y but if they do it will be the first 2
             if(params.length>=2)
@@ -248,9 +248,9 @@ class UIElement
             this.eventHandlers[name].forEach((handler)=>{
                 handled = handled || handler(...params);
             });
-            console.log(this.eventHandlers[name].length+" event handlers processed.");
-            console.log(this,...params);
-            console.log("^^control and params");
+            // console.log(this.eventHandlers[name].length+" event handlers processed.");
+            // console.log(this,...params);
+            // console.log("^^control and params");
         }
         return handled;
     }

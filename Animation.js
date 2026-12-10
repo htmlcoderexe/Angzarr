@@ -711,12 +711,12 @@ class VectorSprite
         {
             if(key=="__palette")
             {
-                console.log("Found palette: "+value);
+                // console.log("Found palette: "+value);
                 continue;
             }
             if(key=="__default")
             {
-                console.log("Set default: "+value);
+                // console.log("Set default: "+value);
                 params.default_animation=value;
                 continue;
             }
