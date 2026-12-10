@@ -573,10 +573,48 @@ location_test: {
             handler:(x,y)=>{
                 $show("system","inventory_test",[0,0],$param('scene').player.inventory);
             }
+        },
+        {
+            control:"ship_bt",
+            event:"click",
+            handler:(x,y)=>{
+                $show("system","equip_test",[0,0],$param('scene').player);
+            }
         }
     ],
     params:[
         "scene"
     ]
+},
+equip_test : {
+    bgcolor: "#003000FF",
+    controls: [
+        {
+            type: "mobsprite",id: "ship_view",
+            x:50, y:50, w:200,h:200,
+            params: ['$player']
+        },
+        {
+            type: "text", id: "ship_stats_labels",
+            x: 260,y:100,w:120,h:300,
+            params: ["Body\n  HP:\nMain weapon\n  Fire rate:\n","16px roboto"]
+        },
+        {
+            type: "text", id: "ship_stats",
+            x: 390,y:100,w:40,h:300,
+            params: ["", "16px roboto"]
+        }
+    ],
+    event_handlers: [
+    ],
+    params: [
+        "player"
+    ],
+    init:()=>{
+        $id('ship_stats').addText($param('player').stats.calculateStat("HP").toString(),true);
+        $id('ship_stats').addText("\n");
+        $id('ship_stats').addText($param('player').stats.calculateStat("ROF").toString(),true);
+        
+    }
 }
 };
