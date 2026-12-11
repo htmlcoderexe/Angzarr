@@ -17,6 +17,9 @@ class UIElement
     layer = "system";
     id="";
     bgColor="#00000000";
+
+    hidden = false;
+
     static controlRegistry={};
     static {
         UIElement.controlRegistry.generic=this;
@@ -51,6 +54,10 @@ class UIElement
      */
     draw(ctx)
     {
+        if(this.hidden)
+        {
+            return;
+        }
         ctx.translate(this.originalHitbox.x,this.originalHitbox.y);
         this.drawControl(ctx);
         // this might be needed later to properly offset child controls?
@@ -101,6 +108,10 @@ class UIElement
      */
     checkhit(x, y)
     {
+        if(this.hidden)
+        {
+            return null;
+        }
         // if this control contains the point, check if we can be more specific
         if(this.hitbox.testPoint(x,y))
         {
@@ -123,6 +134,10 @@ class UIElement
      */
     checkhitSpecific(x, y)
     {
+        if(this.hidden)
+        {
+            return null;
+        }
         // if this control contains the point, check if we can be more specific
         if(this.hitbox.testPoint(x,y))
         {
@@ -206,7 +221,11 @@ class UIElement
      */
     raiseEvent(name, ...params)
     {
-        // console.log("Event <"+name+"> triggered with params", params);
+        if(this.hidden)
+        {
+            return false;
+        }
+         console.log("Event <"+name+"> triggered with params", params, this);
         let handled = false;
         // if not yet handled, pass event to children
         if(this.children.length>0)

@@ -597,15 +597,64 @@ equip_test : {
         {
             type: "text", id: "ship_stats_labels",
             x: 260,y:100,w:120,h:300,
-            params: ["Body\n  HP:\nMain weapon\n  Fire rate:\n","16px roboto"]
+            params: ["Body\n  HP:\nMain weapon\n  Fire rate:\n","20px roboto"]
         },
         {
             type: "text", id: "ship_stats",
             x: 390,y:100,w:40,h:300,
-            params: ["", "16px roboto"]
+            params: ["", "20px roboto"]
+        },
+        {
+            type: "tabpanel", id: "equip_tabs",
+            x: 0, y: 420, w: 480, h: 480,
+            children: [
+                {
+                    type: "tab", id:"tab1",
+                    x:0,y:0,w:1000,h:1000,
+                    params: ['Weapons'],
+                    children: [
+                    {
+                        type: "text", id: "test1",
+                        x: 0,y:0,w:40,h:300,
+                        params: ["Tab 1", "16px roboto"]
+                    }
+                    ]
+                },
+                {
+                    type: "tab", id:"tab2",
+                    x:0,y:0,w:1000,h:1000,
+                    params: ['Body'],
+                    children: [
+                    {
+                        type: "text", id: "test2",
+                        x: 0,y:0,w:40,h:300,
+                        params: ["Tab 2", "16px roboto"]
+                    }
+                    ]
+                },
+                {
+                    type: "tab", id:"tab3",
+                    x:0,y:0,w:1000,h:1000,
+                    params: ['Modules'],
+                    children: [
+                    {
+                        type: "text", id: "test2",
+                        x: 0,y:0,w:40,h:300,
+                        params: ["Tab 3", "16px roboto"]
+                    }
+                    ]
+                }
+            ]
         }
     ],
     event_handlers: [
+    {
+        control: "test1",
+        event: "click",
+        handler:(x,y)=>{
+            console.log(x,y);
+        }
+    }
     ],
     params: [
         "player"
