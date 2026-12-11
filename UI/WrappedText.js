@@ -113,6 +113,9 @@ class WrappedText extends UIElement
         ctx.translate(this.w/2*multiplier,0);
         let linesDrawn = 0;
         this.lines.forEach((l,i)=>{
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "#000000";
+            ctx.strokeText(l,0,0);
             ctx.fillText(l,0,0);
             ctx.translate(0,this.lineheight);
             linesDrawn=i+1;
