@@ -23,9 +23,12 @@ class ItemDisplay extends UIElement
         this.item = item;
         this.addEventListener("click",(x,y)=>
         {
-            this.parent.selectedIndex = this.inventoryIndex;
-            console.log(x,y,this.parent,this.inventoryIndex);
-            return true;
+            if(this.parent && this.parent.control_name=="inventory")
+            {
+                this.parent.selectedIndex = this.inventoryIndex;
+                console.log(x,y,this.parent,this.inventoryIndex);
+                return true;
+            }
         });
     }
     drawControl(ctx)
