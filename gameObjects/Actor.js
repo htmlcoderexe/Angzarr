@@ -113,7 +113,7 @@ class Actor extends GameObject
 
     tryEquip(item)
     {
-        if(item.slot === EQUIP_NONE)
+        if(!item || item.slot === EQUIP_NONE)
         {
             return false;
         }
