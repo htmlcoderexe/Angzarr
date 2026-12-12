@@ -606,64 +606,58 @@ equip_test : {
         },
         {
             type: "tabpanel", id: "equip_tabs",
-            x: 0, y: 420, w: 480, h: 480,
+            x: 25, y: 420, w: 480, h: 480,
             children: [
                 {
-                    type: "tab", id:"tab1",
+                    type: "tab", id:"tab0",
                     x:0,y:0,w:1000,h:1000,
                     params: ['Weapons'],
                     children: [
-                    {
-                        type: "text", id: "test1",
-                        x: 0,y:0,w:40,h:300,
-                        params: ["Tab 1", "16px roboto"]
-                    }
+                   
+                    ]
+                },
+                {
+                    type: "tab", id:"tab1",
+                    x:0,y:0,w:1000,h:1000,
+                    params: ['Body'],
+                    children: [
+                   
                     ]
                 },
                 {
                     type: "tab", id:"tab2",
                     x:0,y:0,w:1000,h:1000,
-                    params: ['Body'],
-                    children: [
-                    {
-                        type: "text", id: "test2",
-                        x: 0,y:0,w:40,h:300,
-                        params: ["Tab 2", "16px roboto"]
-                    }
-                    ]
-                },
-                {
-                    type: "tab", id:"tab3",
-                    x:0,y:0,w:1000,h:1000,
                     params: ['Modules'],
                     children: [
-                    {
-                        type: "text", id: "test2",
-                        x: 0,y:0,w:40,h:300,
-                        params: ["Tab 3", "16px roboto"]
-                    }
+                   
                     ]
                 }
             ]
         }
     ],
     event_handlers: [
-    {
-        control: "test1",
-        event: "click",
-        handler:(x,y)=>{
-            console.log(x,y);
-        }
-    }
     ],
     params: [
         "player"
     ],
     init:()=>{
-        $id('ship_stats').addText($param('player').stats.calculateStat("HP").toString(),true);
+        let player = $param('player');
+        $id('ship_stats').addText(player.stats.calculateStat("HP").toString(),true);
         $id('ship_stats').addText("\n");
-        $id('ship_stats').addText($param('player').stats.calculateStat("ROF").toString(),true);
-        
+        $id('ship_stats').addText(player.stats.calculateStat("ROF").toString(),true);
+        let etype = 0;
+        let eslot = 0;
+        for(etype =0; etype<player.equipment.length;etype++)
+        {
+            let slots = player.equipment[etype];
+            for(eslot =0;eslot<slots.length;eslot++)
+            {
+                let ectl = UITemplate.ControlFactory("itemslot",new Rectangle(10+eslot*70,10,64,64),[slots[eslot]]);
+                let id = 'tab'+etype;
+                console.log(id);
+                $id(id).add(ectl);
+            }
+        }
     }
 }
 };
