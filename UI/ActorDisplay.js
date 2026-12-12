@@ -23,7 +23,7 @@ class ActorDisplay extends UIElement
     }
     drawControl(ctx)
     {
-        UIRenderer.drawFrame(ctx, 0,0,this.w,this.h, "255 0 255");
+        UIRenderer.drawFrame(ctx, 0,0,this.w,this.h, "0 10 0");
         if(this.actor && this.actor.sprite)
         {
             ctx.translate(this.w/2,this.h/2);
