@@ -19,7 +19,7 @@ class UIElement
     bgColor="#00000000";
 
     hidden = false;
-
+    control_name = "uielement";
     static controlRegistry={};
     static {
         UIElement.controlRegistry.generic=this;
