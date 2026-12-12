@@ -63,7 +63,7 @@ class InventoryItem
         // optional properties from template
         result.grade = tpl.grade??0;
         result.level = tpl.level??0;
-        result.slot = tpl.slot??0;
+        result.slot = tpl.slot??EQUIP_NONE;
         result.socketCount = tpl.sockets??0;
         result.maxStack = tpl.stack??1;
         tpl.main_stats?.forEach((stat)=>{
@@ -74,6 +74,8 @@ class InventoryItem
             result.stats.push(new StatEntry(stat[0], stat[1], stat[2]));
             result.display_stats_addon.push(new StatEntry(stat[0], stat[1], stat[2]));
         });
+
+        result.projectile = tpl.projectile;
         // computed properties
         result.nameFill = InventoryItem.ColourGrades[result.grade];
 
