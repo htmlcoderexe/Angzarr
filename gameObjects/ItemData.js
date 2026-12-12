@@ -15,6 +15,21 @@ static items = {
             ["HP",2,1]
         ]
     },
+    starter_ship2_main: {
+        type: "main_weapon",
+        slot: EQUIP_MAIN_WEAPON,
+        sprite: "item_crystal1",
+        palette: ["#00e82dff","#57ff57ff","#007100ff","#005000ff"],
+        name: "Basic autocannon",
+        description: "Standard-issue main ship gun.",
+        projectile: "basic2",
+        main_stats: [
+            ["ROF",3,1]
+        ],
+        addon_stats: [
+            ["HP",5,1]
+        ]
+    },
     basic_essence:{
         type: "basic_essence",
         sprite: "pickup_essence",
