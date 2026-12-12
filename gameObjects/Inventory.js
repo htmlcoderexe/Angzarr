@@ -74,6 +74,10 @@ class Inventory
     }
     add(item, overflow=false)
     {
+        if(!item)
+        {
+            return true;
+        }
         // for now
         this.beginUndoStack();
         for(let i=0;i<this.items.length;i++)
@@ -114,9 +118,53 @@ class Inventory
         this.overflow.push(item);
         return true;
     }
-    remove(item, quantity=0)
+    remove(item, quantity=1, dryrun = false)
     {
-
+        if(!item || quantity<1)
+        {
+            return true;
+        }
+        let takes = [];
+        let due = quantity;
+        for(let i=0;i<this.items.length;i++)
+        {
+            let item2 = this.items[i];
+            if(item2?.canStackWith(item))
+            {
+                if(item2.quantity>=due)
+                {
+                    takes.push([i,due]);
+                    due = 0;
+                }
+                else
+                {
+                    takes.push([i,item2.quantity]);
+                    due-=item2.quantity;
+                }
+            }
+        }
+        if(due>0)
+        {
+            console.log("couldn't find "+quantity+" of ", item, ", found ",(quantity-due));
+            return false;
+        }
+        if(!dryrun)
+        {
+            takes.forEach((take)=>{
+                let itemindex = take[0];
+                let itemhere = this.items[itemindex];
+                let removal = take[1];
+                if(itemhere.quantity == removal)
+                {
+                    this.items[itemindex] = null;
+                }
+                else
+                {
+                    itemhere.quantity-=removal;
+                }
+            });
+        }
+        return true;
     }
     *[Symbol.iterator]() {
         for(const item of this.items)
