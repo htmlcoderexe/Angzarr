@@ -72,10 +72,11 @@ class UITemplate
         let cls = UIElement.controlRegistry[type];
         if(cls)
         {
-            result = new cls(rekt,...params);        
+            result = new cls(rekt,...params);     
+            result.control_name = type;   
             return result;
         }
-        console.error("Unable to load control: <"+control.type+">");
+        console.error("Unable to load control: <"+type+">");
         return null;
     }
     /**
@@ -596,17 +597,23 @@ equip_test : {
         },
         {
             type: "text", id: "ship_stats_labels",
-            x: 260,y:100,w:120,h:300,
+            x: 260,y:50,w:120,h:250,
             params: ["Body\n  HP:\nMain weapon\n  Fire rate:\n","20px roboto"]
         },
         {
             type: "text", id: "ship_stats",
-            x: 390,y:100,w:40,h:300,
+            x: 390,y:50,w:40,h:250,
             params: ["", "20px roboto"]
         },
         {
+            type: "button",id:"back_bt",
+            x:0,y:0,w:40,h:40,
+            params: ["<"]
+        },
+        {
             type: "tabpanel", id: "equip_tabs",
-            x: 25, y: 420, w: 480, h: 480,
+            halign: "centre",
+            x: 0, y: 300, w: 480, h: 580,
             children: [
                 {
                     type: "tab", id:"tab0",
@@ -636,6 +643,83 @@ equip_test : {
         }
     ],
     event_handlers: [
+        {
+            control:"equip_tabs",
+            event:"change",
+            handler:(tab)=>{
+                let player = $param('player');
+                let current_tab = $id('tab'+tab);
+                current_tab.selected_slot = 0;
+                current_tab.children = [];
+                let etype = tab;
+                let slots = player.equipment[etype];
+                let eslot = 0;
+                for(eslot =0;eslot<slots.length;eslot++)
+                {
+                    let ectl = UITemplate.ControlFactory("itemslot",new Rectangle(10+eslot*70,10,64,64),[slots[eslot]]);
+                    ectl.id="eslot"+eslot;
+                    let fuckingscopebullshitfuckyoujavascript = eslot;
+                    ectl.addEventListener("click",(x,y)=>{
+                        current_tab.selected_slot = fuckingscopebullshitfuckyoujavascript;
+                        console.error("AAAA FUCK YOUUU!!!");
+                        console.error(fuckingscopebullshitfuckyoujavascript);
+                    });
+                    current_tab.add(ectl);
+                    console.log("ass "+eslot);
+                    console.log(ectl);
+                }
+                let suitableItems = player.inventory.items.filter((item)=>{
+                    console.log(item, tab);
+                    return item.slot == tab;
+                });
+                console.log(suitableItems);
+                let inv = new Inventory(24);
+                console.log(inv);
+                suitableItems.forEach((item)=>{
+                    inv.add(item);
+                });
+                console.log(inv);
+                let iview = UITemplate.ControlFactory("inventory",new Rectangle(10,170,400,400),[inv,6]);
+                iview.id="equippable_items";
+                current_tab.add(iview);
+                iview.addEventListener("select",(idx)=>{
+                    $id('equip_tabs').selected_item = iview.selectedItem;
+                    $id('equip_tabs').selected_index = iview.selectedIndex;
+                    console.log(iview.selectedItem);
+                });
+
+                let swapbt = UITemplate.ControlFactory("button",new Rectangle(10,82,200,70),["Swap"]);
+                current_tab.add(swapbt);
+                swapbt.addEventListener("click",(x,y)=>{
+                    console.error("BEGIN SWAP");
+                    let eqinv = $id('equippable_items');
+                    let eqslot = current_tab.selected_slot;
+                    let slot_content = $id('eslot'+eqslot);
+                    console.log(eqslot);
+                    let eqtype =tab;
+                    let curr_eq = player.equipment[eqtype][eqslot];
+                    let new_eq = eqinv.selectedItem;
+                    let tmp = new_eq;
+                    slot_content.item = curr_eq;
+                    player.inventory.remove(new_eq);
+                    player.inventory.add(curr_eq);
+                    console.log($id('equip_tabs').selected_index);
+                    eqinv.children[$id('equip_tabs').selected_index].item = curr_eq;
+                    player.equipment[eqtype][eqslot] = null;
+                    player.onDequipItem(curr_eq);
+                    player.tryEquip(new_eq);
+                    current_tab.parent.raiseEvent("change",tab);
+
+                });
+            }
+        },
+        {
+            control:"back_bt",
+            event:"click",
+            handler: (x,y)=>{
+                $destroy($id('back_bt').top());
+            }
+        }
     ],
     params: [
         "player"
@@ -645,6 +729,8 @@ equip_test : {
         $id('ship_stats').addText(player.stats.calculateStat("HP").toString(),true);
         $id('ship_stats').addText("\n");
         $id('ship_stats').addText(player.stats.calculateStat("ROF").toString(),true);
+        $id('equip_tabs').raiseEvent('change',0);
+        /*
         let etype = 0;
         let eslot = 0;
         for(etype =0; etype<player.equipment.length;etype++)
@@ -658,6 +744,7 @@ equip_test : {
                 $id(id).add(ectl);
             }
         }
+        //*/
     }
 }
 };
