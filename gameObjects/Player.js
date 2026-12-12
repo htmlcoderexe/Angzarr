@@ -33,7 +33,8 @@ class Player extends Actor
         this.originalHitbox = new Rectangle(-10,-10,20,20);
         this.inventory= new Inventory(32);
         let testgun = InventoryItem.fromTemplate(ItemData.items['starter_ship1_main']);
-        this.inventory.add(testgun);
+        let testgun2 = InventoryItem.fromTemplate(ItemData.items['starter_ship2_main']);
+        this.inventory.add(testgun2);
         console.log(this.tryEquip(testgun));
         console.log(this);
     }
@@ -41,7 +42,8 @@ class Player extends Actor
     {
         super.update(dT);
         let rof = this.stats.calculateStat("ROF");
-        if(rof > 0)
+        let wep = this.equipment[EQUIP_MAIN_WEAPON][0];
+        if(rof > 0 && wep && wep.projectile)
         {
         // update and fire main gun
             this.shootingCoolDown-=dT;
@@ -62,13 +64,16 @@ class Player extends Actor
                     this.shootingCoolDown=0;
                 }
                 // spawn a bullet at player's location
-                let bb = Projectile.fromTemplate(ProjectileData.projectiles.basic1);
-                bb.x=this.x;
-                bb.y=this.y;
-                // make it home towards the point straight ahead of the player
-                bb.targetX=this.x;
-                bb.targetY =-1;
-                this.scene.addObject(bb);
+                let bb = Projectile.fromTemplate(ProjectileData.projectiles[wep.projectile]);
+                if(bb)
+                {
+                    bb.x=this.x;
+                    bb.y=this.y;
+                    // make it home towards the point straight ahead of the player
+                    bb.targetX=this.x;
+                    bb.targetY =-1;
+                    this.scene.addObject(bb);
+                }
             }
         }
        
