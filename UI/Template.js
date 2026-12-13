@@ -602,7 +602,7 @@ equip_test : {
         },
         {
             type: "text", id: "ship_stats",
-            x: 390,y:50,w:40,h:250,
+            x: 390,y:50,w:120,h:250,
             params: ["", "20px roboto"]
         },
         {
@@ -708,8 +708,8 @@ equip_test : {
                     player.equipment[eqtype][eqslot] = null;
                     player.onDequipItem(curr_eq);
                     player.tryEquip(new_eq);
-                    $id('ship_stats').raiseEvent('click',0,0);
                     current_tab.parent.raiseEvent("change",tab);
+                    $id('ship_stats').raiseEvent('click',0,0);
 
                 });
 
@@ -736,25 +736,48 @@ equip_test : {
                 let selected_equip = $id('eslot'+selected_slot);
                 let swapbtn = $id('swap_bt');
                 console.error(iview,tab,current_tab,selected_slot,selected_equip,iview.selectedItem);
+
+                let current_hp =player.stats.calculateStat("HP");
+                let current_rof =player.stats.calculateStat("ROF");
+                let new_hp = current_hp;
+                let new_rof = current_rof;
+                let display_hp = current_hp.toString();
+                let display_rof = current_rof.toString();
+
                 if(iview.selectedItem)
                 {
                     if(selected_equip.item)
                     {
                         swapbtn.hidden=false;
                         swapbtn.text = "Swap";
+                        player.onDequipItem(selected_equip.item);
+                        player.onEquipItem(iview.selectedItem);
+                        new_hp = player.stats.calculateStat("HP");
+                        new_rof = player.stats.calculateStat("ROF");
+                        player.onDequipItem(iview.selectedItem);
+                        player.onEquipItem(selected_equip.item);
+
                     }
                     else
                     {
                         swapbtn.hidden=false;
                         swapbtn.text = "Equip";
+                        player.onEquipItem(iview.selectedItem);
+                        new_hp = player.stats.calculateStat("HP");
+                        new_rof = player.stats.calculateStat("ROF");
+                        player.onDequipItem(iview.selectedItem);
                     }
                 }
                 else
                 {
-                    if(selected_equip.item)
+                    if(selected_equip.item && iview.selectedIndex!=-1)
                     {
                         swapbtn.hidden=false;
                         swapbtn.text = "Remove";
+                        player.onDequipItem(selected_equip.item);
+                        new_hp = player.stats.calculateStat("HP");
+                        new_rof = player.stats.calculateStat("ROF");
+                        player.onEquipItem(selected_equip.item);
                     }
                     else
                     {
@@ -763,10 +786,29 @@ equip_test : {
                     }
                 }
 
+                if(new_hp>current_hp)
+                {
+                    display_hp+=" < "+new_hp.toString();
+                }
+                else if(new_hp<current_hp)
+                {
+                    display_hp+=" > "+new_hp.toString();
+                }
+                if(new_rof>current_rof)
+                {
+                    display_rof+=" < "+new_rof.toString();
+                }
+                else if(new_rof<current_rof)
+                {
+                    display_rof+=" > "+new_rof.toString();
+                }
+
+
                 $id('ship_stats').setText("");
-                $id('ship_stats').addText(player.stats.calculateStat("HP").toString(),true);
+                $id('ship_stats').addText(display_hp,true);
                 $id('ship_stats').addText("\n");
-                $id('ship_stats').addText(player.stats.calculateStat("ROF").toString(),true);
+                $id('ship_stats').addText(display_rof,true);
+
             }
         }
     ],
