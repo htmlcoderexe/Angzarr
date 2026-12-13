@@ -199,12 +199,12 @@ class UIRenderer
      * @param {number} h 
      * @param {string} colour - colour of the background
      */
-    static drawFrame(ctx,x,y,w,h,colour="")
+    static drawFrame(ctx,x,y,w,h,colour="", colour2="255 128 0")
     {
         // #TODO: remove at least some of this hardcoding please
         let main = colour == ""? "255 64 0" : colour;
         let outline = "120 40 0";
-        let outline2 ="255 128 0";
+        let outline2 =colour2;
         ctx.beginPath();
         ctx.roundRect(x+0.5,y+0.5,w,h,7);
         ctx.fillStyle=this.rgb(main);
