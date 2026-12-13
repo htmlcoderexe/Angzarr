@@ -726,21 +726,6 @@ equip_test : {
         $id('ship_stats').addText("\n");
         $id('ship_stats').addText(player.stats.calculateStat("ROF").toString(),true);
         $id('equip_tabs').raiseEvent('change',0);
-        /*
-        let etype = 0;
-        let eslot = 0;
-        for(etype =0; etype<player.equipment.length;etype++)
-        {
-            let slots = player.equipment[etype];
-            for(eslot =0;eslot<slots.length;eslot++)
-            {
-                let ectl = UITemplate.ControlFactory("itemslot",new Rectangle(10+eslot*70,10,64,64),[slots[eslot]]);
-                let id = 'tab'+etype;
-                console.log(id);
-                $id(id).add(ectl);
-            }
-        }
-        //*/
     }
 }
 };
