@@ -34,6 +34,10 @@ class ItemDisplay extends UIElement
     drawControl(ctx)
     {
         UIRenderer.drawFrame(ctx, 0,0,this.w,this.h);
+        if(this.highlighted)
+        {
+            UIRenderer.drawFrame(ctx, 0,0,this.w,this.h,"","200 32 0");
+        }
         if(this.item)
         {
             if(this.item.count>1)
