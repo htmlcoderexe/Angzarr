@@ -19,6 +19,10 @@ class UIElement
     bgColor="#00000000";
 
     hidden = false;
+    highlighted = false;
+    disabled = false;
+    activated = false;
+
     control_name = "uielement";
     static controlRegistry={};
     static {
@@ -225,7 +229,7 @@ class UIElement
         {
             return false;
         }
-         console.log("Event <"+name+"> triggered with params", params, this);
+        //console.log("Event <"+name+"> triggered with params", params, this);
         let handled = false;
         // if not yet handled, pass event to children
         if(this.children.length>0)
