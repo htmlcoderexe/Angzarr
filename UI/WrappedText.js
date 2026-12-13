@@ -4,6 +4,7 @@ const TEXT_ALIGN_RIGHT = 2;
 class WrappedText extends UIElement
 {
     lines = [];
+    lineformats = [];
     font ="bold 26px roboto";
     linespace=1;
     lineheight=1;
@@ -30,6 +31,7 @@ class WrappedText extends UIElement
     setText(text)
     {
         this.lines=[];
+        this.lineformats=[];
         this.#text = "";
         this.addText(text);
     }
@@ -58,23 +60,35 @@ class WrappedText extends UIElement
     addLine(text, newline=false)
     {
         let currentline = "";
+        let current_formats = [];
         let words = text.split(" ");
         if(!newline && this.lines.length>0)
         {
             currentline=this.lines.pop();
+            current_formats = this.lineformats.pop();
         }
         words.forEach((word)=>{
+            if(word.length==7 && word[0]=="^")
+            {
+                let [strw,strh] = window.gameManager.sizeText(currentline,this.font);
+                current_formats.push([currentline.length,word.substring(1),strw]);
+                return;
+            }
             let attempt = currentline+word;
             let [strw,strh] = window.gameManager.sizeText(attempt,this.font);
             this.lineheight=strh;
             if(strw>this.w)
             {
                 this.lines.push(currentline);
+                this.lineformats.push(current_formats);
                 currentline="";
+                current_formats =[];
             }
             currentline+=word+" ";
+            console.log(word,currentline);
         });
-                this.lines.push(currentline);
+        this.lines.push(currentline);
+        this.lineformats.push(current_formats);
         let x=this.originalHitbox.x;
         let y=this.originalHitbox.y;
         let h=this.lines.length*this.lineheight;
@@ -111,13 +125,37 @@ class WrappedText extends UIElement
             }
         }
         ctx.translate(this.w/2*multiplier,0);
+        ctx.fillStyle=this.fill;
         let linesDrawn = 0;
         this.lines.forEach((l,i)=>{
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = "#000000";
-            ctx.strokeText(l,0,0);
-            ctx.fillText(l,0,0);
-            ctx.translate(0,this.lineheight);
+            let charcount = 0;
+            let offset = 0;
+            let next_format = 0;
+            let formats = this.lineformats[i];
+            let nextstyle = this.fill;
+            while(charcount<l.length)
+            {
+                let end = l.length;
+                let endoffset = this.w;
+                let startx = offset;
+                if(formats.length>next_format)
+                {
+                    end = formats[next_format][0];
+                    endoffset=formats[next_format][2];
+                    nextstyle="#"+formats[next_format][1];
+                }
+                let l_sub = l.substring(charcount,end);
+                
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = "#000000";
+                ctx.strokeText(l_sub,offset,0);
+                ctx.fillText(l_sub,offset,0);
+                charcount+=l_sub.length;
+                offset = endoffset;
+                ctx.fillStyle=nextstyle;
+                next_format++;
+            }
+                ctx.translate(0,this.lineheight);
             linesDrawn=i+1;
         });
         ctx.translate(this.w/2*multiplier,-this.lineheight*linesDrawn);
