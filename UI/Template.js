@@ -704,6 +704,7 @@ equip_test : {
                     player.equipment[eqtype][eqslot] = null;
                     player.onDequipItem(curr_eq);
                     player.tryEquip(new_eq);
+                    $id('ship_stats').raiseEvent('click',0,0);
                     current_tab.parent.raiseEvent("change",tab);
 
                 });
@@ -715,16 +716,24 @@ equip_test : {
             handler: (x,y)=>{
                 $destroy($id('back_bt').top());
             }
+        },
+        {
+            control:"ship_stats",
+            event:"click",
+            handler: (x,y)=>{
+                let player = $param('player');
+                $id('ship_stats').setText("");
+                $id('ship_stats').addText(player.stats.calculateStat("HP").toString(),true);
+                $id('ship_stats').addText("\n");
+                $id('ship_stats').addText(player.stats.calculateStat("ROF").toString(),true);
+            }
         }
     ],
     params: [
         "player"
     ],
     init:()=>{
-        let player = $param('player');
-        $id('ship_stats').addText(player.stats.calculateStat("HP").toString(),true);
-        $id('ship_stats').addText("\n");
-        $id('ship_stats').addText(player.stats.calculateStat("ROF").toString(),true);
+        $id('ship_stats').raiseEvent('click',0,0);
         $id('equip_tabs').raiseEvent('change',0);
     }
 }
