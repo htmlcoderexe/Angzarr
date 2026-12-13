@@ -91,8 +91,8 @@ class TabContainer extends UIElement
 
         ctx.fillStyle = active?"#FFFFFF":"#7F7F7F";
         ctx.strokeStyle = "#000000";
-        ctx.strokeText(title,taboffset+tabwidth/2,10);
-        ctx.fillText(title,taboffset+tabwidth/2,10);
+        ctx.strokeText(title,taboffset+tabwidth/2,20);
+        ctx.fillText(title,taboffset+tabwidth/2,20);
     }
     /**
      * Draws the element to the canvas
