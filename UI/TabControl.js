@@ -28,6 +28,13 @@ class TabContainer extends UIElement
     }
     #_tabindex = 0;
 
+    get selectedIndex() {
+        return this.#_tabindex;
+    }
+    set selectedIndex(value) {
+        this.#_tabindex = value;
+    }
+
     tabHeight = 42;
 
     constructor(rekt)
