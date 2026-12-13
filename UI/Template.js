@@ -650,7 +650,9 @@ equip_test : {
                 let player = $param('player');
                 let current_tab = $id('tab'+tab);
                 current_tab.selected_slot = 0;
-                current_tab.children = [];
+                current_tab.parent.children.forEach((c)=>{
+                    c.children = [];
+                });
                 let etype = tab;
                 let slots = player.equipment[etype];
                 let eslot = 0;
@@ -661,20 +663,19 @@ equip_test : {
                     let fuckingscopebullshitfuckyoujavascript = eslot;
                     ectl.addEventListener("click",(x,y)=>{
                         current_tab.selected_slot = fuckingscopebullshitfuckyoujavascript;
-                        console.error("AAAA FUCK YOUUU!!!");
-                        console.error(fuckingscopebullshitfuckyoujavascript);
+                        for(let i =0;i<slots.length;i++)
+                        {
+                            $id('eslot'+i).highlighted = fuckingscopebullshitfuckyoujavascript == i;
+                        }
                     });
                     current_tab.add(ectl);
                     console.log("ass "+eslot);
                     console.log(ectl);
                 }
                 let suitableItems = player.inventory.items.filter((item)=>{
-                    console.log(item, tab);
-                    return item.slot == tab;
+                    return item?.slot == tab;
                 });
-                console.log(suitableItems);
                 let inv = new Inventory(24);
-                console.log(inv);
                 suitableItems.forEach((item)=>{
                     inv.add(item);
                 });
@@ -685,7 +686,9 @@ equip_test : {
                 iview.addEventListener("select",(idx)=>{
                     $id('equip_tabs').selected_item = iview.selectedItem;
                     $id('equip_tabs').selected_index = iview.selectedIndex;
-                    console.log(iview.selectedItem);
+                    iview.children.forEach((c,i)=>{
+                        c.highlighted = i == iview.selectedIndex;
+                    });
                 });
 
                 let swapbt = UITemplate.ControlFactory("button",new Rectangle(10,82,200,70),["Swap"]);
