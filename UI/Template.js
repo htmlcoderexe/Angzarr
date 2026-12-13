@@ -669,8 +669,6 @@ equip_test : {
                         }
                     });
                     current_tab.add(ectl);
-                    console.log("ass "+eslot);
-                    console.log(ectl);
                 }
                 let suitableItems = player.inventory.items.filter((item)=>{
                     return item?.slot == tab;
@@ -679,7 +677,6 @@ equip_test : {
                 suitableItems.forEach((item)=>{
                     inv.add(item);
                 });
-                console.log(inv);
                 let iview = UITemplate.ControlFactory("inventory",new Rectangle(10,170,400,400),[inv,6]);
                 iview.id="equippable_items";
                 current_tab.add(iview);
@@ -694,19 +691,15 @@ equip_test : {
                 let swapbt = UITemplate.ControlFactory("button",new Rectangle(10,82,200,70),["Swap"]);
                 current_tab.add(swapbt);
                 swapbt.addEventListener("click",(x,y)=>{
-                    console.error("BEGIN SWAP");
                     let eqinv = $id('equippable_items');
                     let eqslot = current_tab.selected_slot;
                     let slot_content = $id('eslot'+eqslot);
-                    console.log(eqslot);
                     let eqtype =tab;
                     let curr_eq = player.equipment[eqtype][eqslot];
                     let new_eq = eqinv.selectedItem;
-                    let tmp = new_eq;
                     slot_content.item = curr_eq;
                     player.inventory.remove(new_eq);
                     player.inventory.add(curr_eq);
-                    console.log($id('equip_tabs').selected_index);
                     eqinv.children[$id('equip_tabs').selected_index].item = curr_eq;
                     player.equipment[eqtype][eqslot] = null;
                     player.onDequipItem(curr_eq);
