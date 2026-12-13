@@ -667,9 +667,11 @@ equip_test : {
                         {
                             $id('eslot'+i).highlighted = fuckingscopebullshitfuckyoujavascript == i;
                         }
+                        $id('ship_stats').raiseEvent('click',0,0);
                     });
                     current_tab.add(ectl);
                 }
+                
                 let suitableItems = player.inventory.items.filter((item)=>{
                     return item?.slot == tab;
                 });
@@ -686,9 +688,11 @@ equip_test : {
                     iview.children.forEach((c,i)=>{
                         c.highlighted = i == iview.selectedIndex;
                     });
+                    $id('ship_stats').raiseEvent('click',0,0);
                 });
 
                 let swapbt = UITemplate.ControlFactory("button",new Rectangle(10,82,200,70),["Swap"]);
+                swapbt.id = "swap_bt";
                 current_tab.add(swapbt);
                 swapbt.addEventListener("click",(x,y)=>{
                     let eqinv = $id('equippable_items');
@@ -708,6 +712,8 @@ equip_test : {
                     current_tab.parent.raiseEvent("change",tab);
 
                 });
+
+                $id('eslot0').raiseEvent('click',0,0);
             }
         },
         {
@@ -722,6 +728,41 @@ equip_test : {
             event:"click",
             handler: (x,y)=>{
                 let player = $param('player');
+
+                let iview = $id('equippable_items');
+                let tab = $id('equip_tabs').selectedIndex;
+                let current_tab = $id('tab'+tab);
+                let selected_slot = current_tab.selected_slot;
+                let selected_equip = $id('eslot'+selected_slot);
+                let swapbtn = $id('swap_bt');
+                console.error(iview,tab,current_tab,selected_slot,selected_equip,iview.selectedItem);
+                if(iview.selectedItem)
+                {
+                    if(selected_equip.item)
+                    {
+                        swapbtn.hidden=false;
+                        swapbtn.text = "Swap";
+                    }
+                    else
+                    {
+                        swapbtn.hidden=false;
+                        swapbtn.text = "Equip";
+                    }
+                }
+                else
+                {
+                    if(selected_equip.item)
+                    {
+                        swapbtn.hidden=false;
+                        swapbtn.text = "Remove";
+                    }
+                    else
+                    {
+                        swapbtn.hidden=true;
+                        swapbtn.text = "------";
+                    }
+                }
+
                 $id('ship_stats').setText("");
                 $id('ship_stats').addText(player.stats.calculateStat("HP").toString(),true);
                 $id('ship_stats').addText("\n");
@@ -733,8 +774,8 @@ equip_test : {
         "player"
     ],
     init:()=>{
-        $id('ship_stats').raiseEvent('click',0,0);
         $id('equip_tabs').raiseEvent('change',0);
+        $id('ship_stats').raiseEvent('click',0,0);
     }
 }
 };
