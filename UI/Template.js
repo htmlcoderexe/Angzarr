@@ -608,7 +608,7 @@ equip_test : {
         {
             type: "button",id:"back_bt",
             x:0,y:0,w:40,h:40,
-            params: ["<"]
+            params: ["◀"]
         },
         {
             type: "tabpanel", id: "equip_tabs",
@@ -788,19 +788,19 @@ equip_test : {
 
                 if(new_hp>current_hp)
                 {
-                    display_hp+=" < "+new_hp.toString();
+                    display_hp+=" ^00FF00  ▲ "+new_hp.toString();
                 }
                 else if(new_hp<current_hp)
                 {
-                    display_hp+=" > "+new_hp.toString();
+                    display_hp+="  ^FF0000  ▼ "+new_hp.toString();
                 }
                 if(new_rof>current_rof)
                 {
-                    display_rof+=" < "+new_rof.toString();
+                    display_rof+=" ^00FF00  ▲ "+new_rof.toString();
                 }
                 else if(new_rof<current_rof)
                 {
-                    display_rof+=" > "+new_rof.toString();
+                    display_rof+=" ^FF0000  ▼ "+new_rof.toString();
                 }
 
 
