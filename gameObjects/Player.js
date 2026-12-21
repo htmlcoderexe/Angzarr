@@ -84,7 +84,7 @@ class Player extends Actor
      */
     doSkill()
     {
-        let beam = new VerticalBeam(150,this.x,this.y,this.x+0,0);
+        let beam = new VerticalBeam(150,this.x,this.y,this.x+100,0);
         this.scene.addObject(beam);
     }
 }

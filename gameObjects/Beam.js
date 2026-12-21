@@ -80,9 +80,9 @@ class VerticalBeam extends GameObject
     {
         if(other.originalHitbox)
         {
-            let t1 =this.tri1.testRect(other.originalHitbox); 
+            let t1 =this.tri1.testRect(other.hitbox); 
             console.log("t1:", t1);
-            let t2 = this.tri2.testRect(other.originalHitbox);
+            let t2 = this.tri2.testRect(other.hitbox);
             console.log("t2:", t2);
             if(t1 || t2)
             {
