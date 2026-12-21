@@ -5,7 +5,7 @@ class WrappedText extends UIElement
 {
     lines = [];
     lineformats = [];
-    font ="bold 26px roboto";
+    font ="bold 26px oxanium";
     linespace=1;
     lineheight=1;
     fill="#FFFFFF";

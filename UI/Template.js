@@ -598,12 +598,12 @@ equip_test : {
         {
             type: "text", id: "ship_stats_labels",
             x: 260,y:50,w:120,h:250,
-            params: ["Body\n  HP:\nMain weapon\n  Fire rate:\n","20px roboto"]
+            params: ["Body\n  HP:\nMain weapon\n  Fire rate:\n","20px oxanium"]
         },
         {
             type: "text", id: "ship_stats",
             x: 390,y:50,w:120,h:250,
-            params: ["", "20px roboto"]
+            params: ["", "20px oxanium"]
         },
         {
             type: "button",id:"back_bt",
