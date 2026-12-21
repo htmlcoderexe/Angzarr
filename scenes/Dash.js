@@ -52,7 +52,7 @@ class GameSceneDash extends GameScene
     {
 
         let testStage = [
-            {x:50,y:0,offset:0, type:"enemy",enemy_type:"eye_swarm"},
+            {x:50,y:0,offset:0, type:"enemy",enemy_type:"eye_swarm"}/*  ,
             {x:350,y:0,offset:0, type:"enemy",enemy_type:"eye_swarm2"},
             {x:50,y:0,offset:1000, type:"enemy",enemy_type:"basic_l1"},
             {x:350,y:0,offset:1000, type:"enemy",enemy_type:"static_spinner"},
@@ -72,6 +72,7 @@ class GameSceneDash extends GameScene
             {x:50,y:0,offset:8000, type:"enemy",enemy_type:"basic_l1"},
             {x:200,y:0,offset:8000, type:"enemy",enemy_type:"static_spinner"},
             {x:350,y:0,offset:8000, type:"enemy",enemy_type:"basic_l1"}
+            //*/
         ];
         let smap = new StageMap();
         let offset_tally=testStage[testStage.length-1].offset+1000;
@@ -156,6 +157,10 @@ class GameSceneDash extends GameScene
         {
             this.player.abilities[0].use();
         }
+        if(k=="x")
+        {
+            this.pause();
+        }
         if(k=="z")
         {
             window.gameManager.debug=!window.gameManager.debug;
@@ -229,8 +234,10 @@ class GameSceneDash extends GameScene
         });
         // same for beams
         beams.forEach((bb)=>{
+            console.log("testing beam...");
             baddies.forEach((enemy)=>{
-                if(bb.hitbox.testRect(enemy.hitbox))
+                console.log(bb.tri1,bb.tri2,enemy.hitbox);
+                if(bb.testHit(enemy))
                 {
                     // ow 
                     bb.hit(enemy);
@@ -329,6 +336,7 @@ class GameSceneDash extends GameScene
     // it's even more clustered than RNGesus on crack
     doSpeedStuff(dT)
     {
+    return;
         // spawn stars with about 10% base chance
         if(Math.random()<0.5*this.speedMultiplier)
         {

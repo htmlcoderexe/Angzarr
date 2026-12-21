@@ -37,6 +37,10 @@ class VerticalBeam extends GameObject
     Beam "edge" colour, best set to 0 alpha for soft edge
      */
     outerColour = [20,200,150,0.0];
+
+    tri1 = null;
+    tri2 = null;
+
     /**
      * Initialises a beam at specific coordinates
      * @param {number} width - beam width
@@ -49,6 +53,16 @@ class VerticalBeam extends GameObject
     {
         super("beam");
         // set up hitbox
+        let ax = startX-width/2;
+        let ay = startY;
+        let bx = endX-width/2;
+        let by = endY;
+        let cx = endX+width/2;
+        let cy = endY;
+        let dx = startX+width/2;
+        let dy = startY;
+        this.tri1 = new Triangle(ax,ay,bx,by,cx,cy);
+        this.tri2 = new Triangle(cx,cy,dx,dy,ax,ay);
         this.hitbox = new Rectangle(
             startX-width/2,
             startY,
@@ -61,6 +75,21 @@ class VerticalBeam extends GameObject
             width,
             endY-startY
         );
+    }
+    testHit(other)
+    {
+        if(other.originalHitbox)
+        {
+            let t1 =this.tri1.testRect(other.originalHitbox); 
+            console.log("t1:", t1);
+            let t2 = this.tri2.testRect(other.originalHitbox);
+            console.log("t2:", t2);
+            if(t1 || t2)
+            {
+                return true;
+            }
+        }
+        return false;
     }
     draw(ctx)
     {
@@ -76,6 +105,19 @@ class VerticalBeam extends GameObject
         grad.addColorStop(1, `rgb(${this.outerColour[0]} ${this.outerColour[1]} ${this.outerColour[2]}/ ${this.outerColour[3] * fade})`);
         ctx.fillStyle = grad;
         ctx.fillRect(this.hitbox.x,this.hitbox.y,this.hitbox.width,this.hitbox.height);
+        ctx.strokeStyle = "red";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(this.tri1.a.x,this.tri1.a.y);
+
+        ctx.lineTo(this.tri1.b.x,this.tri1.b.y);
+        ctx.lineTo(this.tri1.c.x,this.tri1.c.y);
+        ctx.lineTo(this.tri1.a.x,this.tri1.a.y);
+
+        ctx.lineTo(this.tri2.b.x,this.tri2.b.y);
+        ctx.lineTo(this.tri2.a.x,this.tri2.a.y);
+        ctx.stroke();
+
     }
     update(dT)
     {

@@ -43,7 +43,7 @@ class Player extends Actor
         super.update(dT);
         let rof = this.stats.calculateStat("ROF");
         let wep = this.equipment[EQUIP_MAIN_WEAPON][0];
-        if(rof > 0 && wep && wep.projectile)
+        if(rof > 0 && wep && wep.projectile && false)
         {
         // update and fire main gun
             this.shootingCoolDown-=dT;
@@ -84,7 +84,7 @@ class Player extends Actor
      */
     doSkill()
     {
-        let beam = new VerticalBeam(50,this.x,this.y,this.x,0);
+        let beam = new VerticalBeam(150,this.x,this.y,this.x+0,0);
         this.scene.addObject(beam);
     }
 }
