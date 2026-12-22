@@ -40,6 +40,13 @@ class VerticalBeam extends GameObject
 
     tri1 = null;
     tri2 = null;
+    width = 1;
+    angle = 0;
+
+    targetX = 0;
+    targetY = 0;
+    originX = 0;
+    originY = 0;
 
     /**
      * Initialises a beam at specific coordinates
@@ -52,17 +59,12 @@ class VerticalBeam extends GameObject
     constructor(width, startX, startY, endX, endY)
     {
         super("beam");
-        // set up hitbox
-        let ax = startX-width/2;
-        let ay = startY;
-        let bx = endX-width/2;
-        let by = endY;
-        let cx = endX+width/2;
-        let cy = endY;
-        let dx = startX+width/2;
-        let dy = startY;
-        this.tri1 = new Triangle(ax,ay,bx,by,cx,cy);
-        this.tri2 = new Triangle(cx,cy,dx,dy,ax,ay);
+        this.originX = startX;
+        this.originY = startY;
+        this.targetX = endX;
+        this.targetY = endY;
+        this.width = width;
+        this.updateCoordinates();
         this.hitbox = new Rectangle(
             startX-width/2,
             startY,
@@ -76,6 +78,33 @@ class VerticalBeam extends GameObject
             endY-startY
         );
     }
+
+    updateCoordinates()
+    {
+        this.angle = Math.atan2(this.targetY-this.originY, this.targetX-this.originX);
+        let rAX = -1 * (Math.sin(this.angle));
+        let rAY = Math.cos(this.angle);
+
+        let offset=-this.width/2;
+
+
+
+        // set up hitbox
+        let ax = this.originX+offset*rAX;
+        let ay = this.originY+offset*rAY;
+
+        let bx = this.targetX+offset*rAX;
+        let by = this.targetY+offset*rAY;
+
+        let cx = this.targetX-offset*rAX;
+        let cy = this.targetY-offset*rAY;
+
+        let dx = this.originX-offset*rAX;
+        let dy = this.originY-offset*rAY;
+        this.tri1 = new Triangle(ax,ay,bx,by,cx,cy);
+        this.tri2 = new Triangle(cx,cy,dx,dy,ax,ay);
+    }
+
     testHit(other)
     {
         if(other.originalHitbox)
@@ -94,7 +123,7 @@ class VerticalBeam extends GameObject
     draw(ctx)
     {
         // set up a horisontal gradient
-        const grad = ctx.createLinearGradient(this.hitbox.x,0,this.hitbox.x+this.hitbox.width,0);
+        const grad = ctx.createLinearGradient(this.tri1.a.x,this.tri1.a.y,this.tri2.b.x,this.tri2.b.y);
         // calculate the transparency based on the fade timer
         // the defaults start fading the beam halfway through the timer
         // alpha is clamped to not exceed 1
@@ -104,7 +133,7 @@ class VerticalBeam extends GameObject
         grad.addColorStop(0.5, `rgb(${this.innerColour[0]} ${this.innerColour[1]} ${this.innerColour[2]}/ ${this.innerColour[3] * fade})`);
         grad.addColorStop(1, `rgb(${this.outerColour[0]} ${this.outerColour[1]} ${this.outerColour[2]}/ ${this.outerColour[3] * fade})`);
         ctx.fillStyle = grad;
-        ctx.fillRect(this.hitbox.x,this.hitbox.y,this.hitbox.width,this.hitbox.height);
+        //ctx.fillRect(this.hitbox.x,this.hitbox.y,this.hitbox.width,this.hitbox.height);
         ctx.strokeStyle = "red";
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -116,6 +145,7 @@ class VerticalBeam extends GameObject
 
         ctx.lineTo(this.tri2.b.x,this.tri2.b.y);
         ctx.lineTo(this.tri2.a.x,this.tri2.a.y);
+        ctx.fill();
         ctx.stroke();
 
     }
@@ -124,6 +154,9 @@ class VerticalBeam extends GameObject
         if(this.isDead)
             return;
         super.update(dT);
+        this.updateCoordinates();
+
+
         // currently inactive, was used to implement damage ticks
         // #TODO: actually implement damage ticks
         this.hitcd-=dT;
