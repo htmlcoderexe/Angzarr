@@ -43,7 +43,7 @@ class Projectile extends GameObject
     static fromTemplate(template)
     {
         let result = new Projectile(GraphicsData.get(template.sprite));
-        result.hitbox = new Rectangle(...template.rect);
+        result.originalHitbox = new Rectangle(...template.rect);
         result.speed = template.speed;
         result.damage = template.damage;
 
