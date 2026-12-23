@@ -11,7 +11,7 @@ class ProjectileData
         },
         basic2: {
             sprite: "projectile_basic_orb",
-            rect: [-10,-10,10,10],
+            rect: [-20,-20,40,40],
             speed: 200,
             damage: 6,
             trajectory: "straight"
