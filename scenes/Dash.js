@@ -52,7 +52,8 @@ class GameSceneDash extends GameScene
     {
 
         let testStage = [
-            {x:50,y:0,offset:0, type:"enemy",enemy_type:"eye_swarm"}/*  ,
+            {x:50,y:0,offset:0, type:"enemy",enemy_type:"eye_swarm"}//*
+              ,
             {x:350,y:0,offset:0, type:"enemy",enemy_type:"eye_swarm2"},
             {x:50,y:0,offset:1000, type:"enemy",enemy_type:"basic_l1"},
             {x:350,y:0,offset:1000, type:"enemy",enemy_type:"static_spinner"},

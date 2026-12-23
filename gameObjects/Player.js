@@ -43,7 +43,7 @@ class Player extends Actor
         super.update(dT);
         let rof = this.stats.calculateStat("ROF");
         let wep = this.equipment[EQUIP_MAIN_WEAPON][0];
-        if(rof > 0 && wep && wep.projectile && false)
+        if(rof > 0 && wep && wep.projectile)
         {
         // update and fire main gun
             this.shootingCoolDown-=dT;
