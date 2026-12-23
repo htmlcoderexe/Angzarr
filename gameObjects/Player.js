@@ -29,8 +29,8 @@ class Player extends Actor
         // this is the speed in pixels/sec for following the controls.
         this.speed=1200.00;
         // define hitboxes
-        this.hitbox = new Rectangle(-10,-10,20,20);
-        this.originalHitbox = new Rectangle(-10,-10,20,20);
+        this.hitbox = new Rectangle(-10,-35,20,70);
+        this.originalHitbox = new Rectangle(-10,-35,20,70);
         this.inventory= new Inventory(32);
         let testgun = InventoryItem.fromTemplate(ItemData.items['starter_ship1_main']);
         let testgun2 = InventoryItem.fromTemplate(ItemData.items['starter_ship2_main']);
@@ -72,10 +72,10 @@ class Player extends Actor
                     {
                         let shift = (bb.hitbox.width*(count*2-1))*-0.5+bb.hitbox.width/2;
                         shift+=bb.hitbox.width*2*i;    
-                        bb.x=this.x+shift;
-                        bb.y=this.y;
+                        bb.x=this.hitbox.x+this.hitbox.width/2+shift;
+                        bb.y=this.hitbox.y-bb.hitbox.height;
                         // make it home towards the point straight ahead of the player
-                        bb.targetX=this.x+shift;
+                        bb.targetX=this.hitbox.x+shift;
                         bb.targetY =-1;
                         this.scene.addObject(bb);
                     }
