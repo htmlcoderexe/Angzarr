@@ -16,6 +16,10 @@ static stat_data = {
         title: "Fire rate",
         unit: "/s"
     },
+    projectile_count: {
+        title: "",
+        unit: " projectiles"
+    },
     HP: {
         title: "Maximum HP",
         unit: ""
