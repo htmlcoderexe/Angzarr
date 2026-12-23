@@ -144,7 +144,7 @@ class GameSceneDash extends GameScene
     {
         // aim the plaier towards new pointer location
         this.player.targetX=x;
-        this.player.targetY = y;
+        this.player.targetY = y-100;
         // make stuff go slower when pulling back and faster when pushing forward
         this.speedMultiplier = (this.longSide-y)/this.longSide/this.normalSpeedSpot;
         this.speedMultiplier=Math.min(1.5,(Math.max(0.7,this.speedMultiplier)));
@@ -337,7 +337,6 @@ class GameSceneDash extends GameScene
     // it's even more clustered than RNGesus on crack
     doSpeedStuff(dT)
     {
-    return;
         // spawn stars with about 10% base chance
         if(Math.random()<0.5*this.speedMultiplier)
         {
