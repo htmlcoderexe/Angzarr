@@ -380,13 +380,13 @@ inventory_test: {
             type: "text", id: "item_desc",
             halign: "centre", 
             x: 0, y:300, w:300, h:160,
-            params: ["Select an item to view it.","bold 20px roboto"]
+            params: ["Select an item to view it.","bold 20px oxanium"]
         },
         {
             type: "text", id: "item_name",
             halign: "centre", 
             x: 40, y:200, w:200, h:40,
-            params: ["","bold 32px roboto"]
+            params: ["","bold 32px oxanium"]
         },
         {
             type: "scroll", id: "inv_container",

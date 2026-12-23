@@ -43,7 +43,7 @@ class ItemDisplay extends UIElement
             if(this.item.count>1)
             {
                 // font, #TODO: replace with something cooler, Geo font looks nice
-                ctx.font = "bold 16px roboto";
+                ctx.font = "bold 16px oxanium";
                 // braindead centering logic at 3AM
                 ctx.textAlign="left";
                 ctx.textBaseline="bottom";

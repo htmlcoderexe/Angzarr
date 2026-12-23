@@ -69,7 +69,7 @@ class TabContainer extends UIElement
         let taboffset = tabwidth * index;
         ctx.lineWidth = 3;
         ctx.textAlign="center";
-        ctx.font ="bold 26px roboto";
+        ctx.font ="bold 26px oxanium";
         ctx.strokeStyle = "#FF8000";
         ctx.fillStyle = active?"#FF4000":"#782800";
         ctx.beginPath();
