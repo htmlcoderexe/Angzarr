@@ -97,7 +97,7 @@ class InventoryItem
             {
                 numtext = Math.round(100*(stat.multiplier-1)) + "%";
             }
-            tipText+=statname + ": "+numtext+"\n";
+            tipText+="^FFFFFF "+statname + ": "+numtext+"\n";
             needsPause = true;
         });
         if(needsPause)
@@ -117,7 +117,7 @@ class InventoryItem
             {
                 numtext = Math.round(100*(stat.multiplier-1)) + "%";
             }
-            tipText+=statname + ": +"+numtext+"\n";
+            tipText+="^4063ff "+statname + ": +"+numtext+"\n";
             needsPause = true;
         });
         if(needsPause)
@@ -125,7 +125,7 @@ class InventoryItem
             tipText+="\n";
             needsPause = false;
         }
-        tipText+=this.description;
+        tipText+="^fdffa1 "+this.description;
         return tipText;
     }
 }
