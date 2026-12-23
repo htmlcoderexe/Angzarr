@@ -9,7 +9,7 @@ static items = {
         description: "Standard-issue main ship gun.",
         projectile: "basic1",
         main_stats: [
-            ["ROF",4,1]
+            ["ROF",4,1],["projectile_count",1,1]
         ],
         addon_stats: [
             ["HP",2,1]
@@ -24,7 +24,7 @@ static items = {
         description: "Standard-issue main ship gun.",
         projectile: "basic2",
         main_stats: [
-            ["ROF",3,1]
+            ["ROF",3,1],["projectile_count",1,1]
         ],
         addon_stats: [
             ["HP",5,1]

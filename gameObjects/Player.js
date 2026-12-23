@@ -42,6 +42,7 @@ class Player extends Actor
     {
         super.update(dT);
         let rof = this.stats.calculateStat("ROF");
+        let count = this.stats.calculateStat("projectile_count");
         let wep = this.equipment[EQUIP_MAIN_WEAPON][0];
         if(rof > 0 && wep && wep.projectile)
         {
@@ -64,15 +65,21 @@ class Player extends Actor
                     this.shootingCoolDown=0;
                 }
                 // spawn a bullet at player's location
-                let bb = Projectile.fromTemplate(ProjectileData.projectiles[wep.projectile]);
-                if(bb)
+                for(let i =0;i<count;i++)
                 {
-                    bb.x=this.x;
-                    bb.y=this.y;
-                    // make it home towards the point straight ahead of the player
-                    bb.targetX=this.x;
-                    bb.targetY =-1;
-                    this.scene.addObject(bb);
+                    let bb = Projectile.fromTemplate(ProjectileData.projectiles[wep.projectile]);
+                    if(bb)
+                    {
+                        let shift = (bb.hitbox.width*(count*2-1))*-0.5+bb.hitbox.width/2;
+                        shift+=bb.hitbox.width*2*i;    
+                        bb.x=this.x+shift;
+                        bb.y=this.y;
+                        // make it home towards the point straight ahead of the player
+                        bb.targetX=this.x+shift;
+                        bb.targetY =-1;
+                        this.scene.addObject(bb);
+                    }
+                
                 }
             }
         }
