@@ -98,7 +98,6 @@ function draw(ts)
             window.ctx.moveTo(-offset-0.5,-200);
             window.ctx.lineTo(-offset-0.5,200);
             offset+=window.gridstep_h;
-        console.log(offset);
         }
         window.ctx.stroke();
     }
@@ -115,7 +114,6 @@ function draw(ts)
             window.ctx.moveTo(-200,-offset-0.5);
             window.ctx.lineTo(200,-offset-0.5);
             offset+=window.gridstep_v;
-        console.log(offset);
         }
         window.ctx.stroke();
     }
