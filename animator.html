@@ -74,6 +74,52 @@ function draw(ts)
     window.ctx.resetTransform();
     window.ctx.clearRect(0,0,400,400);
     window.ctx.translate(200,200);
+    window.ctx.beginPath();
+    window.ctx.lineWidth = 1;
+    window.ctx.strokeStyle ="#000000FF";
+    // axes
+    window.ctx.moveTo(-200,-0.5);
+    window.ctx.lineTo(200,-0.5);
+    window.ctx.moveTo(-0.5,-200);
+    window.ctx.lineTo(-0.5,200);
+    window.ctx.stroke();
+    // end axes
+
+    if(window.grid_h_on)
+    {
+        let offset = window.gridstep_h;
+        window.ctx.beginPath();
+        window.ctx.lineWidth = 1;
+        window.ctx.strokeStyle ="#808080FF";
+        while(offset<=200)
+        {
+            window.ctx.moveTo(offset-0.5,-200);
+            window.ctx.lineTo(offset-0.5,200);
+            window.ctx.moveTo(-offset-0.5,-200);
+            window.ctx.lineTo(-offset-0.5,200);
+            offset+=window.gridstep_h;
+        console.log(offset);
+        }
+        window.ctx.stroke();
+    }
+    if(window.grid_v_on)
+    {
+        let offset = window.gridstep_v;
+        window.ctx.beginPath();
+        window.ctx.lineWidth = 1;
+        window.ctx.strokeStyle ="#808080FF";
+        while(offset<=200)
+        {
+            window.ctx.moveTo(-200,offset-0.5);
+            window.ctx.lineTo(200,offset-0.5);
+            window.ctx.moveTo(-200,-offset-0.5);
+            window.ctx.lineTo(200,-offset-0.5);
+            offset+=window.gridstep_v;
+        console.log(offset);
+        }
+        window.ctx.stroke();
+    }
+
     window.vecSprite.draw(window.ctx);
     window.ts = ts;
     
@@ -102,6 +148,17 @@ function loadFromText()
     window.sprite=JSON.parse(document.getElementById("output").value);
     toVecAnimation();
     reloadGUI();
+}
+
+function changeGridSettings(e)
+{
+    window.grid_h_on=window.gridh_toggle.checked;
+    window.grid_v_on=window.gridv_toggle.checked;
+    window.gridstep_v = Number(window.gridv_value.value);
+    window.gridstep_h = Number(window.gridh_value.value);
+    window.gridv_value.disabled = !window.grid_v_on;
+    window.gridh_value.disabled = !window.grid_h_on;
+    console.log("set new grid settings");
 }
 
 function reloadGUI()
@@ -178,6 +235,11 @@ function loadGUI()
         window.sprite[window.sel_a.value][window.sel_p.value][window.sel_f.value].time=window.pathtime.value;
         toVecAnimation();
     });
+
+    window.gridh_toggle.addEventListener("change",changeGridSettings);
+    window.gridv_toggle.addEventListener("change",changeGridSettings);
+    window.gridh_value.addEventListener("change",changeGridSettings);
+    window.gridv_value.addEventListener("change",changeGridSettings);
 }
 
 
@@ -185,6 +247,9 @@ function loadGUI()
 </script>
 <canvas width="400" height="400" id="view"></canvas><br />
 <input type="range" min="0" max="1" step="0.1" id="scrubber" width="300" /><button onclick="window.paused=!window.paused">*</button><span id="scrubtime"></span><br />
+Grid V: <input type="checkbox" id="grid_v_toggle" /><input type="number" min="1" max="200" step="1" id="grid_v_step" value="16" />
+Grid H: <input type="checkbox" id="grid_h_toggle" /><input type="number" min="1" max="200" step="1" id="grid_h_step" value="16"/>
+<br />
 Time: <input type="number" id="frametime" step="0.1" /> 
 Rotation: <input type="number" id="framerot" step="1" />
 Fill: <input type="color" id="framefill" /><br /><textarea class="bigtext" id="currentpath" ></textarea>
@@ -214,6 +279,16 @@ window.pathtime = document.getElementById("frametime");
 window.pathrot = document.getElementById("framerot");
 window.pathfill = document.getElementById("framefill");
 window.scrubber = document.getElementById("scrubber");
+
+window.gridv_toggle = document.getElementById("grid_v_toggle");
+window.gridh_toggle = document.getElementById("grid_h_toggle");
+window.gridv_value = document.getElementById("grid_v_step");
+window.gridh_value = document.getElementById("grid_h_step");
+
+window.gridstep_v= 16;
+window.gridstep_h = 16;
+window.grid_v_on = false;
+window.grid_h_on = false;
 
 //console.log(window.stored);
 toVecAnimation();
