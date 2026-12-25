@@ -300,6 +300,38 @@ class AnimatedPath
         return "#" + AnimatedPath.componentToHex(r) + AnimatedPath.componentToHex(g) + AnimatedPath.componentToHex(b) + AnimatedPath.componentToHex(a);
     }
     /**
+     * Extracts the "rgb(r, g, b / alpha)" css syntax
+     * @param {string} rgb 
+     * @returns [r,g,b,a]
+     */
+    static parseRgb(rgb)
+    {
+        // rgb(rrr, ggg, bbb / aaa)
+        let core = rgb.substring(4,rgb.length-1);
+        // rrr, ggg, bbb / aaa
+        let pieces = core.split(",", 3);
+        let r = 0;
+        let g = 0;
+        let b = 0;
+        let a = 255;
+        try{
+            r = parseInt(pieces[0],10);
+            g = parseInt(pieces[1],10);
+            let ba = pieces[2].split("/",2);
+            b = parseInt(ba[0]);
+            if(ba.length>1)
+            {
+                a = parseInt(ba[1]);
+            }
+        }
+        catch(ex)
+        {
+
+        }
+        return [r,g,b,a];
+    }
+
+    /**
      * Converts a single value to hex.
      * @param {number} c 
      * @returns 

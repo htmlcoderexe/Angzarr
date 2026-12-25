@@ -159,6 +159,104 @@ function changeGridSettings(e)
     console.log("set new grid settings");
 }
 
+window.svg_groups = [];
+
+function getPaths(node, current = [])
+{
+    node.childNodes.forEach((n)=>{
+        if(n.nodeName=="g")
+        {
+            getPaths(n,current);
+        }
+        if(n.nodeName=="path")
+        {
+            current.push(n);
+        }
+    });
+}
+
+function processSvg(text)
+{
+    let parser = new DOMParser();
+    let svgdoc;
+    try{
+        svgdoc = parser.parseFromString(text, "image/svg+xml");
+    }
+    catch(ex){
+        console.error("bad xml", ex);
+        return null;
+    }
+    let root = svgdoc.documentElement;
+    console.log(root);
+    window.svg_groups = [];
+    let paths = [];
+    root.childNodes.forEach((n)=>{
+        console.log(n.nodeName);
+        if(n.nodeName=="g")
+        {
+            let paths = [];
+            getPaths(n,paths);
+            console.log({n});
+            window.svg_groups.push({id:n.id,paths:paths});
+        }
+        if(n.nodeName=="path")
+        {
+            paths.push(n);
+        }
+    });
+    if(paths.length>0)
+    {
+        window.svg_groups.push({id:'no_group',paths:paths});
+    }
+    console.log(window.svg_groups);
+    let sel = window.svg_g_selector;
+    sel.innerHTML="";
+    window.svg_groups.forEach((g,i)=>{
+        let opt = document.createElement("option");
+        opt.value = i;
+        opt.innerText = g.id;
+        sel.appendChild(opt);
+    });
+    sel.disabled=false;
+    
+}
+
+function processPath(path)
+{
+    let p = {};
+    p.path = path.attributes.d.value;
+    p.time = 0;
+    let pfill = path.style.fill??"rgb(0, 0, 0 / 0)";
+    let processedFill = AnimatedPath.rgbToHex(...AnimatedPath.parseRgb(pfill));
+    p.fill = processedFill;
+    console.log(path.style);
+    console.log(p);
+    return p;
+}
+
+function importGroup()
+{
+    let group = window.svg_groups[window.svg_g_selector.value];
+    console.log(window.svg_g_selector.value);
+    console.log(window.svg_groups);
+    console.log(group);
+    let newsprite = {};
+    newsprite.idle = [];
+    group.paths.forEach((p)=>{
+        newsprite.idle.push([processPath(p)]);
+    });
+    console.log(newsprite);
+    window.sprite = newsprite;
+    toVecAnimation();
+    reloadGUI();
+}
+
+async function getTextData(event) {
+    const file = event.target.files.item(0);
+    const text = await file.text();
+    processSvg(text);
+}
+
 function reloadGUI()
 {   
     window.sel_a.innerHTML="";
@@ -264,10 +362,14 @@ Fill: <input type="color" id="framefill" /><br /><textarea class="bigtext" id="c
     </select>
     <select id="frames" size="10">
     </select>
-</div>
+</div><br />
+Load SVG: <input type="file" id="svgupload" onchange="getTextData(event)" />
+<select id="svg_group_select" disabled onchange="importGroup()"><option><-load file first</option></select>
+<br />
 <textarea class="biggertext" id="output" ></textarea>
 <button onclick="loadFromText()">Reload</button>
 <script>
+window.svg_g_selector = document.getElementById("svg_group_select");
 window.ctx = document.getElementById("view").getContext("2d");
 window.sel_a = document.getElementById("animations");
 window.sel_p = document.getElementById("paths");
